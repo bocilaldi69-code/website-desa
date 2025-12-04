@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desa Cipulus - Surga di Dataran Tinggi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2d5016;
+            --secondary: #6b9e3e;
+            --accent: #a8d08d;
+            --dark: #1a1a1a;
+            --light: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(45, 80, 22, 0.9), rgba(107, 158, 62, 0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><path d="M0,300 Q300,100 600,300 T1200,300 L1200,600 L0,600 Z" fill="%23a8d08d" opacity="0.1"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background: linear-gradient(to top, #fff, transparent);
+        }
+
+        .hero-content {
+            z-index: 2;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .navbar {
+            transition: all 0.3s ease;
+            background: transparent !important;
+        }
+
+        .navbar.scrolled {
+            background: rgba(45, 80, 22, 0.95) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent) !important;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .feature-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            background: white;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            height: 300px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(45, 80, 22, 0.8), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 80px 0;
+        }
+
+        .stat-card {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .product-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            height: 250px;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer h5 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+
+        .btn-custom {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(45, 80, 22, 0.3);
+            color: white;
+        }
+
+        .mountain-bg {
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200"><path d="M0,100 L200,50 L400,80 L600,40 L800,70 L1000,50 L1200,80 L1200,200 L0,200 Z" fill="%236b9e3e" opacity="0.1"/></svg>') repeat-x bottom;
+            background-size: 1200px 200px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-mountain"></i> Desa Cipulus</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#beranda">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tentang">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#potensi">Potensi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#galeri">Galeri</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 hero-content">
+                    <h1 class="hero-title">Desa Cipulus</h1>
+                    <p class="hero-subtitle"><i class="fas fa-map-marker-alt"></i> Surga Tersembunyi di Dataran Tinggi</p>
+                    <p class="lead mb-4">Nikmati kesejukan udara pegunungan, keindahan alam yang memukau, dan keramahan masyarakat yang hangat</p>
+                    <a href="#tentang" class="btn btn-custom btn-lg me-3"><i class="fas fa-compass"></i> Jelajahi Desa</a>
+                    <a href="#kontak" class="btn btn-outline-light btn-lg">Hubungi Kami</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-number"><i class="fas fa-users"></i> 2.577</div>
+                        <div class="stat-label">Penduduk</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-number"><i class="fas fa-mountain"></i> 1.269</div>
+                        <div class="stat-label">Ketinggian</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-number"><i class="fas fa-leaf"></i> 15°C</div>
+                        <div class="stat-label">Suhu Rata-rata</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-number"><i class="fas fa-tree"></i> 3,45 km²</div>
+                        <div class="stat-label">Luas Wilayah</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="tentang" class="py-5 mountain-bg">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Tentang Desa Kami</h2>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4">
+                    <div class="rounded-3 overflow-hidden shadow-lg">
+                        <div style="height: 400px; background: linear-gradient(135deg, var(--accent), var(--secondary)); display: flex; align-items: center; justify-content: center; font-size: 5rem; color: white;">
+                            <i class="fas fa-mountain"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h3 class="mb-4" style="color: var(--primary); font-weight: 700;">Desa Cipulus</h3>
+                    <p class="lead mb-4">Desa Cipulus merupakan salah satu desa di Kecamatan Cikijing, Kabupaten Majalengka, Jawa Barat, dengan luas wilayah sekitar 3,45 km² dan jumlah penduduk sekitar  jiwa (data 2020). Desa ini berada di kawasan dataran tinggi dengan elevasi kurang lebih 1.269 mdpl, sehingga memiliki udara yang sejuk dan lingkungan yang asri.</p>
+                    <p class="mb-4">Salah satu potensi unggulan Desa Cipulus adalah kawasan wisata Bukit Kanaga (Kanaga Hills), yang terkenal dengan hutan pinus, pemandangan pegunungan, udara segar, serta menjadi lokasi favorit untuk kegiatan camping dan menikmati fenomena lautan awan.</p>
+                    <p class="mb-4">Mayoritas masyarakat Desa Cipulus bermata pencaharian sebagai petani, sehingga sektor pertanian menjadi bagian penting dalam kehidupan dan perekonomian desa.</p>
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-check-circle fa-2x me-3" style="color: var(--secondary);"></i>
+                                <span><strong>Pertanian Organik</strong></span>
+                            </div>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-check-circle fa-2x me-3" style="color: var(--secondary);"></i>
+                                <span><strong>Wisata Alam</strong></span>
+                            </div>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-check-circle fa-2x me-3" style="color: var(--secondary);"></i>
+                                <span><strong>Budaya Lokal</strong></span>
+                            </div>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-check-circle fa-2x me-3" style="color: var(--secondary);"></i>
+                                <span><strong>Homestay</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Keunggulan Desa</h2>
+                <p class="lead">Apa yang membuat Desa Cipulus istimewa</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card feature-card p-4">
+                        <div class="feature-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h4 class="text-center mb-3">Pertanian Lokal</h4>
+                        <p class="text-center text-muted">Mayoritas masyarakat Desa Cipulus bekerja di sektor pertanian. Lahan pertanian menjadi bagian penting dalam kehidupan warga, dengan berbagai komoditas yang ditanam sesuai kondisi dataran tinggi di wilayah Cikijing.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card p-4">
+                        <div class="feature-icon">
+                            <i class="fas fa-hiking"></i>
+                        </div>
+                        <h4 class="text-center mb-3">Wisata Alam</h4>
+                        <p class="text-center text-muted">Desa Cipulus memiliki daya tarik wisata Bukit Kanaga (Kanaga Hills), yang menawarkan pemandangan pegunungan, hutan pinus, udara sejuk, serta menjadi lokasi favorit untuk camping dan menikmati fenomena lautan awan.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card p-4">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4 class="text-center mb-3">Komunitas Hangat</h4>
+                        <p class="text-center text-muted">Masyarakat Desa Cipulus dikenal memiliki budaya gotong royong yang kuat. Keramahan dan kekompakan warga menciptakan suasana yang hangat bagi para pendatang maupun wisatawan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="potensi" class="py-5">
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Potensi Desa</h2>
+            <p class="lead">Produk unggulan dari Desa Cipulus</p>
+        </div>
+        <div class="row g-4">
+            
+            <!-- Produk Olahan -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card product-card">
+                    <div class="product-img">
+                        <i class="fas fa-blender"></i>
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Produk Olahan</h5>
+                        <p class="card-text text-muted">Olahan lokal seperti dodol wortel dan manisan hasil panen.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hasil Pertanian -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card product-card">
+                    <div class="product-img">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Hasil Pertanian</h5>
+                        <p class="card-text text-muted">Beragam sayuran dataran tinggi seperti bawang daun, kol, wortel, dan tomat.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agro-Wisata -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card product-card">
+                    <div class="product-img">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Agro-Wisata</h5>
+                        <p class="card-text text-muted">Bukit Kanaga mendukung pemasaran produk warga kepada wisatawan.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buah-buahan -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card product-card">
+                    <div class="product-img">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Buah-buahan</h5>
+                        <p class="card-text text-muted">Buah dataran tinggi seperti alpukat yang dibudidayakan warga.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+    <!-- Gallery Section -->
+    <section id="galeri" class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Galeri Desa</h2>
+                <p class="lead">Keindahan alam Desa Cipulus</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #6b9e3e, #2d5016); display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white;">
+                            <i class="fas fa-mountain"></i>
+                        </div>
+                        <div class="gallery-overlay">
+                            <h5>Pemandangan Pegunungan</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #a8d08d, #6b9e3e); display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white;">
+                            <i class="fas fa-tractor"></i>
+                        </div>
+                        <div class="gallery-overlay">
+                            <h5>Perkebunan Teh</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #2d5016, #6b9e3e); display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white;">
+                            <i class="fas fa-water"></i>
+                        </div>
+                        <div class="gallery-overlay">
+                            <h5>Air Terjun Alami</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #6b9e3e, #a8d08d); display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white;">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <div class="gallery-overlay">
+                            <h5>Sunrise Point</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #a8d08d, #2d5016); display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white;">
+                            <i class="fas fa-tree"></i>
+                        </div>
+                        <div class="gallery-overlay">
+                            <h5>Hutan Pinus</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #2d5016, #a8d08d); display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white;">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="gallery-overlay">
+                            <h5>Rumah Tradisional</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontak" class="py-5">
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Hubungi Kami</h2>
+            <p class="lead">Kami siap melayani pertanyaan dan kebutuhan Anda</p>
+        </div>
+        <div class="row g-4">
+
+            <!-- Alamat -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm h-100 text-center p-4">
+                    <div class="feature-icon mx-auto">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h5>Alamat</h5>
+                    <p class="text-muted">
+                        Desa Cipulus<br>
+                        Kec. Cikijing<br>
+                        Kabupaten Majalengka, Jawa Barat
+                    </p>
+                </div>
+            </div>
+
+            <!-- Telepon -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm h-100 text-center p-4">
+                    <div class="feature-icon mx-auto">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h5>Telepon</h5>
+                    <p class="text-muted">
+                        (0233) 8885077<br>
+                        Jam layanan: 08:00 - 16:00
+                    </p>
+                </div>
+            </div>
+
+            <!-- Email -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm h-100 text-center p-4">
+                    <div class="feature-icon mx-auto">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h5>Email</h5>
+                    <p class="text-muted">
+                        cipulus.cikijing@majalenklakab.go.id<br>
+                        Balasan maksimal 24 jam
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Form Kontak -->
+        <div class="row mt-5">
+            <div class="col-lg-8 mx-auto">
+                <div class="card border-0 shadow-lg p-4">
+                    <h4 class="mb-4 text-center" style="color: var(--primary);">Kirim Pesan</h4>
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <input type="text" class="form-control" placeholder="Nama Lengkap" required>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="email" class="form-control" placeholder="Email" required>
+                            </div>
+                            <div class="col-12">
+                                <input type="text" class="form-control" placeholder="Subjek" required>
+                            </div>
+                            <div class="col-12">
+                                <textarea class="form-control" rows="5" placeholder="Pesan Anda" required></textarea>
+                            </div>
+                            <div class="col-12 text-center">
+                                <button type="submit" class="btn btn-custom btn-lg px-5">
+                                    <i class="fas fa-paper-plane me-2"></i>Kirim Pesan
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+    <div class="container">
+        <div class="row">
+
+            <!-- Profil Desa -->
+            <div class="col-lg-4 mb-4">
+                <h5><i class="fas fa-mountain"></i> Desa Cipulus</h5>
+                <p>Desa di dataran tinggi dengan udara sejuk, pemandangan indah, dan masyarakat yang ramah.</p>
+                <div class="mt-3">
+                    <a href="#" class="me-3"><i class="fab fa-facebook fa-2x"></i></a>
+                    <a href="#" class="me-3"><i class="fab fa-instagram fa-2x"></i></a>
+                    <a href="#" class="me-3"><i class="fab fa-twitter fa-2x"></i></a>
+                    <a href="#"><i class="fab fa-youtube fa-2x"></i></a>
+                </div>
+            </div>
+
+            <!-- Menu -->
+            <div class="col-lg-2 col-md-6 mb-4">
+                <h5>Menu</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="#beranda">Beranda</a></li>
+                    <li class="mb-2"><a href="#tentang">Tentang</a></li>
+                    <li class="mb-2"><a href="#potensi">Potensi</a></li>
+                    <li class="mb-2"><a href="#galeri">Galeri</a></li>
+                </ul>
+            </div>
+
+            <!-- Layanan -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h5>Layanan</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="#">Administrasi</a></li>
+                    <li class="mb-2"><a href="#">Wisata</a></li>
+                    <li class="mb-2"><a href="#">Produk Lokal</a></li>
+                    <li class="mb-2"><a href="#">Homestay</a></li>
+                </ul>
+            </div>
+
+            <!-- Kontak -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h5>Kontak</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="fas fa-map-marker-alt me-2"></i> 
+                        Desa Cipulus, Kec. Cikijing, Majalengka, Jawa Barat
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-phone me-2"></i> 
+                        (0233) 8885077
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-envelope me-2"></i> 
+                        cipulus.cikijing@majalengkakab.go.id
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+
+        <!-- Copyright -->
+        <div class="row">
+            <div class="col-md-6 text-center text-md-start">
+                <p class="mb-0">&copy; 2024 Desa Cipulus. All Rights Reserved.</p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                <p class="mb-0">Dibuat dengan <i class="fas fa-heart" style="color: #e74c3c;"></i> untuk Desa Cipulus</p>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="btn btn-custom" style="position: fixed; bottom: 30px; right: 30px; display: none; z-index: 999; border-radius: 50%; width: 50px; height: 50px; padding: 0;">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 70;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Back to top button
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                backToTopButton.style.display = 'block';
+            } else {
+                backToTopButton.style.display = 'none';
+            }
+        });
+
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Form submission handler
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Terima kasih! Pesan Anda telah terkirim. Kami akan segera menghubungi Anda.');
+            this.reset();
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and gallery items
+        document.querySelectorAll('.feature-card, .product-card, .gallery-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Counter animation for stats
+        function animateCounter(element, target, duration = 2000) {
+            let current = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+
+        // Trigger counter animation when stats section is visible
+        const statsObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = document.querySelectorAll('.stat-number');
+                    statNumbers.forEach((stat, index) => {
+                        const text = stat.textContent;
+                        const number = parseInt(text.replace(/[^\d]/g, ''));
+                        if (number) {
+                            const icon = stat.querySelector('i');
+                            const iconHTML = icon ? icon.outerHTML : '';
+                            const suffix = text.replace(/[\d,]/g, '').replace(/<[^>]*>/g, '').trim();
+                            
+                            stat.innerHTML = iconHTML + ' <span class="counter">0</span>' + suffix;
+                            const counter = stat.querySelector('.counter');
+                            
+                            let current = 0;
+                            const increment = number / 100;
+                            const timer = setInterval(() => {
+                                current += increment;
+                                if (current >= number) {
+                                    counter.textContent = number.toLocaleString();
+                                    clearInterval(timer);
+                                } else {
+                                    counter.textContent = Math.floor(current).toLocaleString();
+                                }
+                            }, 20);
+                        }
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+        // Mobile menu close on click
+        document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                const navbarCollapse = document.querySelector('.navbar-collapse');
+                if (navbarCollapse.classList.contains('show')) {
+                    const bsCollapse = new bootstrap.Collapse(navbarCollapse);
+                    bsCollapse.hide();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
